@@ -1,0 +1,202 @@
+* {
+    box-sizing: border-box;
+    font-family: "Microsoft JhengHei", sans-serif;
+}
+:root {
+    --primary-color: #f87171;    /* 亮粉紅標題/進度條 */
+    --secondary-color: #10b981;  /* 輔助綠色 (用於進度條) */
+    --text-main: #ffffff;        /* 主文字改為白色 */
+    --text-muted: #fca5a5;       /* 輔助粉色文字 */
+    --bg-light: rgba(0, 0, 0, 0.35); /* 左側稍微加深的酒紅 */
+    --bg-body: #e8d4c0;          /* 暖絲綢色：更適合酒紅色的背景 */
+    --resume-bg: #5b2b2b;        /* 履歷表本體：酒紅色 */
+    --border-color: rgba(255, 255, 255, 0.2); /* 半透明白分隔線 */
+}
+
+body {
+    background-color: var(--bg-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+.resume {
+    display: flex;
+    width: 900px;
+    background-color: var(--resume-bg);
+    box-shadow: 0 20px 60px rgba(91, 43, 43, 0.3);
+    border-radius: 40px; /* 極圓潤邊角 */
+    border: 6px dashed var(--border-color); /* 虛線外框 */
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+/* 貓咪與星星裝飾層 */
+.resume::before {
+    content: '✨';
+    position: absolute;
+    top: 20px;
+    right: 50px;
+    font-size: 24px;
+    opacity: 0.2;
+    animation: twinkle 3s infinite;
+    pointer-events: none;
+}
+
+.resume::after {
+    content: '🐱'; /* 躲在右上角的貓 */
+    position: absolute;
+    top: -15px;
+    right: -10px;
+    font-size: 60px;
+    opacity: 0.15;
+    transform: rotate(15deg);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.left {
+    flex: 4;
+    padding: 30px;
+    background-color: var(--bg-light);
+    position: relative;
+}
+
+.left::before {
+    content: '🐾';
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-size: 30px;
+    opacity: 0.1;
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+.right {
+    flex: 6;
+    padding: 30px;
+    position: relative;
+}
+
+.right::after {
+    content: '🐈'; /* 睡在右下角的貓 */
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    font-size: 40px;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+h1 { margin: 0; font-size: 36px; }
+.title { color: var(--primary-color); margin-top: 5px; font-weight: 500; position: relative; }
+.title::after { content: '⭐'; position: absolute; margin-left: 10px; font-size: 14px; opacity: 0.5; }
+
+hr { border: none; border-top: 3px solid var(--primary-color); margin: 20px 0; width: 40px; }
+.btns { margin: 20px 0; }
+.btn {
+    text-decoration: none;
+    padding: 5px 15px;
+    border: 2px dashed rgba(255,255,255,0.5); /* 虛線按鈕 */
+    color: var(--text-main);
+    margin-right: 10px;
+    font-size: 14px;
+    transition: 0.3s;
+    border-radius: 20px; /* 藥丸型按鈕 */
+}
+.btn:hover { background-color: white; color: var(--resume-bg); }
+
+.block { margin-top: 30px; }
+.block h4 { margin: 0; font-weight: normal; color: var(--text-muted); letter-spacing: 1px; font-size: 13px; text-transform: uppercase; }
+.block h2 { margin: 5px 0 15px 0; font-size: 20px; border-bottom: 2px dashed var(--border-color); padding-bottom: 5px; }
+
+/* 專業技能 - 圓弧 */
+.list-skill {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+.list-skill li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.circle-svg {
+    width: 60px;
+    height: 60px;
+    transform: rotate(-90deg);
+}
+.circle-bg { fill: none; stroke: var(--border-color); stroke-width: 5; }
+.circle-bar {
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s ease-out;
+}
+
+/* 程式技能 - 長條 */
+.listProgram { list-style: none; padding: 0; }
+.listProgram li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+.listProgram .skill-name { width: 100px; }
+.bar-container {
+    flex-grow: 1;
+    height: 8px;
+    background-color: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.bar-inner {
+    height: 100%;
+    background-color: var(--primary-color);
+    opacity: 0.8;
+    width: 0;
+    transition: width 1s ease-out;
+}
+
+/* 右側經歷樣式 */
+.listExperience, .block ul { padding-left: 20px; }
+.listExperience > li.year {
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: var(--text-muted);
+    position: relative;
+    list-style: none;
+}
+.listExperience > li.year::before {
+    content: "💗"; /* 改為愛心符號 */
+    font-size: 14px;
+    position: absolute;
+    left: -25px;
+    top: 2px;
+}
+.listExperience ul {
+    font-weight: normal;
+    color: var(--text-main);
+    margin-top: 5px;
+}
+.block ul li {
+    margin-bottom: 5px;
+    line-height: 1.6;
+}
+
+/* 星星閃爍動畫 */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.2); }
+}
